@@ -13,7 +13,7 @@ const GameBox: React.FC<boxProps> = ({ color, icon, system, name, openPage }) =>
 
 
     return (
-        <div className={`@container flex flex-col w-[12%] h-[90%] bg-${color} cursor-pointer mx-1 rounded-sm min-w-15 border-2 border-gray-600 overflow-y-clip
+        <div className={`flex flex-col w-[12%] h-[90%] bg-${color} cursor-pointer mx-1 rounded-sm min-w-15 border-2 border-gray-600 overflow-y-clip
          hover:mb-6 hover:shadow-[0_0_15px_rgba(255,255,255,1)] transition-all duration-200 ease-out`} onClick={openPage}>
             <div>
                 <div className="bg-white rounded-t-sm border-b-2 border-black">
