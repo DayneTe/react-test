@@ -26,6 +26,7 @@
   --color-foreground: var(--foreground);
   --font-time: "WindowsXPTahoma", Arial, sans-serif;
   --font-start: "XPstart", Arial, sans-serif;
+  --font-nothingYou: var(--font-nothing);
   --font-mono: var(--font-geist-mono);
 }
 
