@@ -14,25 +14,25 @@ const Testie2 = [
         }
         right={
             <div>
-                <Image src={'/xiv/cosmic/planet1.webp'}
+                <Image src={'/xiv/Cosmic/planet1.webp'}
                 className="rotate-5"
                     width={210}
                     height={280}
                     quality={90} alt={""} />
 
-                <Image src={'/xiv/cosmic/planet2.webp'}
+                <Image src={'/xiv/Cosmic/planet2.webp'}
                 className="-rotate-10 translate-x-35 translate-y-4"
                     width={210}
                     height={280}
                     quality={90} alt={""} />
 
-                <Image src={'/xiv/cosmic/planet3.webp'}
+                <Image src={'/xiv/Cosmic/planet3.webp'}
                 className="rotate-3 translate-y-10"
                     width={210}
                     height={280}
                     quality={90} alt={""} />
 
-                <Image src={'/xiv/cosmic/planet4.webp'}
+                <Image src={'/xiv/Cosmic/planet4.webp'}
                 className="-rotate-5 translate-x-35 translate-y-15"
                     width={210}
                     height={280}
