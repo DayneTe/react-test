@@ -1,9 +1,10 @@
 import React, { useState } from "react";
 import Testie from "./xivPages/testie";
+import Testie2 from "./xivPages/testie2";
 
 const entries = [
     Testie,
-    ,
+    Testie2,
 ]
 
 const FfPage: React.FC = () => {

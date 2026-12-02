@@ -107,7 +107,7 @@ export default function Home() {
   };
 
   return (
-    <main>
+    <main className="overflow-hidden">
       <div className="bg-[url('/wallpaper.webp')] bg-cover bg-no-repeat w-screen h-screen flex items-end">
         <PageWindow
           windowName="mePage"
