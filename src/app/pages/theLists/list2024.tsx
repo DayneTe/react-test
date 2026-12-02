@@ -107,7 +107,7 @@ const List2024: React.FC<listProps> = ({ onBack }) => {
                         <h2>FF7 Intermission</h2>
 
                         <Image
-                            src="/List2024/ff7I.webp"
+                            src="/List2024/FF7I.webp"
                             alt="FF7 Intermission"
                             width={800}
                             height={450}
@@ -162,7 +162,7 @@ const List2024: React.FC<listProps> = ({ onBack }) => {
                         <h2>FF7</h2>
 
                         <Image
-                            src="/List2024/ff7O.webp"
+                            src="/List2024/FF7O.webp"
                             alt="FF7 Intermission"
                             width={800}
                             height={450}
