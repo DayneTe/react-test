@@ -22,11 +22,10 @@ const FfPage: React.FC = () => {
     };
 
     return (
-        <div className="bg-neutral-900 w-full h-full flex items-end overflow-clip">
 
-            <div className="bg-[#47332C] w-full h-[90%] mx-auto flex justify-center">
+            <div className="bg-[#47332C] w-full h-full mx-auto flex justify-center">
 
-                <div className="bg-neutral-800 w-[850px] h-5/6 mt-19 mx-auto">
+                <div className="bg-neutral-800 w-[850px] h-6/7 mt-19 mx-auto">
 
                     <div className="bg-neutral-800 w-full h-full mt-5 relative mx-auto">
 
@@ -61,8 +60,6 @@ const FfPage: React.FC = () => {
                     </div>
                 </div>
             </div>
-
-        </div>
     );
 };
 export default FfPage;
