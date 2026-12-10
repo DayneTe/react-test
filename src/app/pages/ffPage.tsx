@@ -1,10 +1,12 @@
 import React, { useState } from "react";
-import Testie from "./xivPages/testie";
-import Testie2 from "./xivPages/testie2";
+import Bojza from "./xivPages/bozja";
+import Cosmic from "./xivPages/cosmic";
+import ForkedT from "./xivPages/forkedT";
 
 const entries = [
-    Testie,
-    Testie2,
+    Bojza,
+    Cosmic,
+    ForkedT,
 ]
 
 const FfPage: React.FC = () => {
@@ -25,7 +27,7 @@ const FfPage: React.FC = () => {
 
             <div className="bg-[#47332C] w-full h-full mx-auto flex justify-center">
 
-                <div className="bg-neutral-800 w-[850px] h-6/7 mt-19 mx-auto">
+                <div className="bg-neutral-800 w-[850px] h-[88%] mt-15 mx-auto">
 
                     <div className="bg-neutral-800 w-full h-full mt-5 relative mx-auto">
 
