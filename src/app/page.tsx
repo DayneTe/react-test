@@ -16,6 +16,36 @@ type WindowState = {
   icon: string;
 };
 
+const pageWindows = [
+  {
+    id: "mePage",
+    windowName: "mePage",
+    component: <MePage />,
+  },
+  {
+    id: "TheList",
+    windowName: "The List",
+    component: <ListPage />,
+  },
+  {
+    id: "gameShelf",
+    windowName: "Game Shelf",
+    component: <GamePage />,
+  },
+  {
+    id: "ffxiv",
+    windowName: "FFXIV",
+    component: <FfPage />,
+  },
+] as const;
+
+const icons = [
+  { name: "Its Me", icon: "/vercel.svg", id: "mePage" },
+  { name: "The List", icon: "/globe.svg", id: "TheList" },
+  { name: "Game Shelf", icon: "/start.webp", id: "gameShelf" },
+  { name: "FFXIV", icon: "/window.svg", id: "ffxiv" },
+] as const
+
 
 export default function Home() {
   const [windows, setWindows] = useState<Record<string, WindowState>>({
@@ -45,10 +75,10 @@ export default function Home() {
       [id]: {
         ...w[id],
         minimized: false,
-        z: zCounter +1,
+        z: zCounter + 1,
       },
     }));
-    setZCounter((curr) => curr+1)
+    setZCounter((curr) => curr + 1)
   };
 
   const closeWindow = (id: string) => {
@@ -75,10 +105,10 @@ export default function Home() {
       [id]: {
         ...w[id],
         maximized: !w[id].maximized,
-        z: zCounter +1,
+        z: zCounter + 1,
       },
     }));
-    setZCounter((curr) => curr+1)
+    setZCounter((curr) => curr + 1)
   };
 
   const toggleMinimize = (id: string) => {
@@ -87,10 +117,10 @@ export default function Home() {
       [id]: {
         ...w[id],
         minimized: !w[id].minimized,
-        z: zCounter +1,
+        z: zCounter + 1,
       },
     }));
-    setZCounter((curr) => curr+1)
+    setZCounter((curr) => curr + 1)
   };
 
   const openWindow = (id: string) => {
@@ -100,95 +130,36 @@ export default function Home() {
         ...w[id],
         open: true,
         minimized: false,
-        z: zCounter +1,
+        z: zCounter + 1,
       },
     }));
-    setZCounter((curr) => curr+1)
+    setZCounter((curr) => curr + 1)
   };
 
   return (
     <main className="overflow-hidden">
       <div className="bg-[url('/wallpaper.webp')] bg-cover bg-no-repeat w-screen h-screen flex items-end">
-        <PageWindow
-          windowName="mePage"
-          isOpen={windows.mePage.open}
-          isMinimized={windows.mePage.minimized}
-          isMaximized={windows.mePage.maximized}
-          zCounter={windows.mePage.z}
-          onClose={() => closeWindow("mePage")}
-          onMinimize={() => minimizeWindow("mePage")}
-          onFocus={() => focusWindow("mePage")}
-          onMaximize={() => toggleMaximize("mePage")}
-        >
-          <MePage />
-        </PageWindow>
-
-        <PageWindow
-          windowName="The List"
-          isOpen={windows.TheList.open}
-          isMinimized={windows.TheList.minimized}
-          isMaximized={windows.TheList.maximized}
-          zCounter={windows.TheList.z}
-          onClose={() => closeWindow("TheList")}
-          onMinimize={() => minimizeWindow("TheList")}
-          onFocus={() => focusWindow("TheList")}
-          onMaximize={() => toggleMaximize("TheList")}
-        >
-          <ListPage />
-        </PageWindow>
-
-        <PageWindow
-          windowName="Game Shelf"
-          isOpen={windows.gameShelf.open}
-          isMinimized={windows.gameShelf.minimized}
-          isMaximized={windows.gameShelf.maximized}
-          zCounter={windows.gameShelf.z}
-          onClose={() => closeWindow("gameShelf")}
-          onMinimize={() => minimizeWindow("gameShelf")}
-          onFocus={() => focusWindow("gameShelf")}
-          onMaximize={() => toggleMaximize("gameShelf")}
-        >
-          <GamePage />
-        </PageWindow>
-
-        <PageWindow
-          windowName="FFXIV"
-          isOpen={windows.ffxiv.open}
-          isMinimized={windows.ffxiv.minimized}
-          isMaximized={windows.ffxiv.maximized}
-          zCounter={windows.ffxiv.z}
-          onClose={() => closeWindow("ffxiv")}
-          onMinimize={() => minimizeWindow("ffxiv")}
-          onFocus={() => focusWindow("ffxiv")}
-          onMaximize={() => toggleMaximize("ffxiv")}
-        >
-          <FfPage />
-        </PageWindow>
+        {pageWindows.map(({ id, windowName, component }) => (
+          <PageWindow
+            key={id}
+            windowName={windowName}
+            isOpen={windows[id].open}
+            isMinimized={windows[id].minimized}
+            isMaximized={windows[id].maximized}
+            zCounter={windows[id].z}
+            onClose={() => closeWindow(id)}
+            onMinimize={() => minimizeWindow(id)}
+            onFocus={() => focusWindow(id)}
+            onMaximize={() => toggleMaximize(id)}
+          >
+            {component}
+          </PageWindow>
+        ))}
 
         <div className="grid grid-cols-1 gap-5 absolute self-start pt-4 pl-3">
-          <DeskIcon
-            name={"Its Me"}
-            icon={"/vercel.svg"}
-            onOpen={() => openWindow("mePage")}
-          />
-
-          <DeskIcon
-            name={"The List"}
-            icon={"/globe.svg"}
-            onOpen={() => openWindow("TheList")}
-          />
-
-          <DeskIcon
-            name={"Game Shelf"}
-            icon={"/start.webp"}
-            onOpen={() => openWindow("gameShelf")}
-          />
-
-          <DeskIcon
-            name={"FFXIV"}
-            icon={"/window.svg"}
-            onOpen={() => openWindow("ffxiv")}
-          />
+          {icons.map((icons) => (
+            <DeskIcon key={icons.id} name={icons.name} icon={icons.icon} onOpen={() => openWindow(icons.id)} />
+          ))}
         </div>
 
         <Taskbar windows={windows} onToggle={toggleMinimize} />
