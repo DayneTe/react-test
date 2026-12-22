@@ -7,6 +7,7 @@ import MePage from "./pages/mePage";
 import ListPage from "./pages/listPage";
 import FfPage from "./pages/ffPage";
 import GamePage from "./pages/gamePage";
+import Update from "./pages/update";
 
 type WindowState = {
   open: boolean;
@@ -37,9 +38,15 @@ const pageWindows = [
     windowName: "FFXIV",
     component: <FfPage />,
   },
+  {
+    id: "update",
+    windowName: "Latest Update",
+    component: <Update />,
+  },
 ] as const;
 
 const icons = [
+  { name: "Latest Update", icon: "/file.svg", id: "update" },
   { name: "Its Me", icon: "/vercel.svg", id: "mePage" },
   { name: "The List", icon: "/globe.svg", id: "TheList" },
   { name: "Game Shelf", icon: "/start.webp", id: "gameShelf" },
@@ -63,6 +70,10 @@ export default function Home() {
     },
     ffxiv: {
       open: false, minimized: false, z: 1, icon: "/window.svg",
+      maximized: false
+    },
+    update: {
+      open: false, minimized: false, z: 1, icon: "/file.svg",
       maximized: false
     },
   });
